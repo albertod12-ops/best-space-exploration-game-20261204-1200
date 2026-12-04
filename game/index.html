@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Survey — a space exploration game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Starfall Survey: pilot the SSV Kestrel across the Meridian system, scan and survey six worlds"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+
+<!-- Play HUD: resources top-left, clock + objective top-right, log right, hint bottom. -->
+<div id="screen-play" class="hud" style="display:none">
+  <div class="panel panel-tl">
+    <div class="title">SSV KESTREL <span class="dim">· MERIDIAN SYSTEM</span></div>
+    <div class="res-row">
+      <span class="res"><span class="label">FUEL</span> <span id="hud-fuel" class="val">100</span></span>
+      <span class="res"><span class="label">HULL</span> <span id="hud-hull" class="val">100</span></span>
+      <span class="res"><span class="label">ALLOY</span> <span id="hud-alloy" class="val">0</span></span>
+      <span class="res"><span class="label">BIO</span> <span id="hud-bio" class="val">0</span></span>
+      <span class="res"><span class="label">DATA</span> <span id="hud-data" class="val">0</span></span>
+    </div>
+    <div class="bar"><div id="hud-fuel-bar" class="bar-fill fuel"></div></div>
+    <div class="bar"><div id="hud-hull-bar" class="bar-fill hull"></div></div>
+  </div>
+  <div class="panel panel-tr">
+    <div class="clock"><span id="hud-clock" class="val">12:00</span></div>
+    <div id="hud-objective" class="objective">SURVEY 0/6 WORLDS</div>
+  </div>
+  <div id="hud-log-panel" class="panel panel-log">
+    <div class="log-title">DISCOVERY LOG</div>
+    <div id="hud-log"></div>
+  </div>
+  <div id="hud-banner" class="banner" style="display:none"></div>
+  <div id="hud-hint" class="hint"></div>
+</div>
+
+<!-- Title screen hint (the canvas paints the title itself). -->
+<div id="screen-title" class="hud" style="display:none"></div>
+<div id="screen-over" class="hud" style="display:none"></div>
+<div id="screen-complete" class="hud" style="display:none"></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
